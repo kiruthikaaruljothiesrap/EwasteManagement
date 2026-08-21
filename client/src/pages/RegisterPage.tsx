@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth, UserRole } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
+import type { UserRole } from '../context/AuthContext';
 import { Recycle, User, Mail, Lock, UserCheck, Store } from 'lucide-react';
 
 export const RegisterPage: React.FC = () => {

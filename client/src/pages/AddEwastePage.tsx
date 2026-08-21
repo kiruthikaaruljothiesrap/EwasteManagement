@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
-import { classifyEwasteImage, ClassificationResult } from '../services/aiService';
-import { HazardAlert } from '../components/EWaste/HazardAlert';
+import { classifyEwasteImage } from '../services/aiService';
+import type { ClassificationResult } from '../services/aiService';import { HazardAlert } from '../components/EWaste/HazardAlert';
 import {
   PlusCircle,
   Camera,
   Sparkles,
   DollarSign,
   Gift,
-  AlertTriangle,
   CheckCircle2,
   MapPin,
   Recycle,

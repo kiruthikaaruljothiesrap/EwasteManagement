@@ -1,6 +1,14 @@
 import React from 'react';
-import { CheckCircle2, Clock, Truck, Search, Wrench, RefreshCw, Gift, CheckCheck, AlertCircle } from 'lucide-react';
-import { EwasteStatus } from '../../types';
+import {
+  CheckCircle2,
+  Clock,
+  Truck,
+  Search,
+  Wrench,
+  RefreshCw,
+  CheckCheck,
+} from 'lucide-react';
+import type { EwasteStatus } from '../../types';
 
 interface LifecycleTrackerProps {
   currentStatus: EwasteStatus | string;

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth, UserRole } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
+import type { UserRole } from '../context/AuthContext';
 import { Recycle, Mail, Lock, LogIn, Sparkles, Shield, Store, User as UserIcon } from 'lucide-react';
-
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

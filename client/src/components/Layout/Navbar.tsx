@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth, UserRole } from '../../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
+import type { UserRole } from '../../context/AuthContext';
+
 import {
   Recycle,
   Award,
@@ -9,11 +11,9 @@ import {
   LogOut,
   Shield,
   Store,
-  Compass,
   Menu,
   X,
   ChevronDown,
-  Sparkles,
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {

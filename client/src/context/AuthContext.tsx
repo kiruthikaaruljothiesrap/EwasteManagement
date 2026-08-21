@@ -5,8 +5,8 @@ import {
   createUserWithEmailAndPassword,
   signOut,
   signInWithPopup,
-  User as FirebaseUser,
 } from 'firebase/auth';
+import type { User as FirebaseUser } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase/config';
 import { api } from '../services/api';
 
