@@ -104,7 +104,7 @@ export const NearbyVendorsPage: React.FC = () => {
                 <div>
                   <h3 className="font-bold text-white text-base flex items-center gap-1.5">
                     {vendor.businessName}
-                    <ShieldCheck className="w-4 h-4 text-eco-400" title="Verified Vendor" />
+                    <ShieldCheck className="w-4 h-4 text-eco-400" />
                   </h3>
                   <span className="text-xs text-slate-400 flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-slate-500" />

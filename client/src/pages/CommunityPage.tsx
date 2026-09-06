@@ -130,7 +130,7 @@ export const CommunityPage: React.FC = () => {
                 <div>
                   <h4 className="font-bold text-white text-sm flex items-center gap-1.5">
                     {post.userName}
-                    {post.isVerifiedVendor && <ShieldCheck className="w-4 h-4 text-amber-400" title="Verified Recycler" />}
+                    {post.isVerifiedVendor && <ShieldCheck className="w-4 h-4 text-amber-400" />}
                   </h4>
                   <span className="text-[10px] text-slate-500">{new Date(post.createdAt).toLocaleDateString()}</span>
                 </div>
