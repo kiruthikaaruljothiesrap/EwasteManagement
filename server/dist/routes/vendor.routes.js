@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const vendorController_1 = require("../controllers/vendorController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get('/nearby', auth_1.verifyAuth, vendorController_1.getNearbyVendors);
+router.get('/admin/all', auth_1.verifyAuth, (0, auth_1.requireRole)(['ADMIN']), vendorController_1.getAllVendorsAdmin);
+router.patch('/admin/:id/verify', auth_1.verifyAuth, (0, auth_1.requireRole)(['ADMIN']), vendorController_1.updateVendorVerification);
+router.patch('/profile', auth_1.verifyAuth, (0, auth_1.requireRole)(['VENDOR']), vendorController_1.updateVendorProfile);
+exports.default = router;

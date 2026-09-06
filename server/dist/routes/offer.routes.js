@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const offerController_1 = require("../controllers/offerController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.post('/', auth_1.verifyAuth, (0, auth_1.requireRole)(['VENDOR']), offerController_1.createOffer);
+router.get('/ewaste/:ewasteId', auth_1.verifyAuth, offerController_1.getOffersForEwaste);
+router.patch('/:id/respond', auth_1.verifyAuth, offerController_1.respondToOffer);
+exports.default = router;

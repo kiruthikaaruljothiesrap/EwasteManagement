@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const pickupController_1 = require("../controllers/pickupController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.post('/', auth_1.verifyAuth, pickupController_1.createPickupRequest);
+router.get('/my', auth_1.verifyAuth, pickupController_1.getMyPickups);
+router.patch('/:id/status', auth_1.verifyAuth, pickupController_1.updatePickupStatus);
+exports.default = router;

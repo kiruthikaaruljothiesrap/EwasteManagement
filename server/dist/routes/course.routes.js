@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const courseController_1 = require("../controllers/courseController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get('/', courseController_1.getCourses);
+router.get('/my-certificates', auth_1.verifyAuth, courseController_1.getMyCertificates);
+router.get('/verify/:certId', courseController_1.verifyCertificate);
+router.get('/:id', auth_1.verifyAuth, courseController_1.getCourseById);
+router.post('/', auth_1.verifyAuth, (0, auth_1.requireRole)(['ADMIN']), courseController_1.createCourseAdmin);
+router.post('/:courseId/quiz', auth_1.verifyAuth, courseController_1.submitCourseQuiz);
+exports.default = router;

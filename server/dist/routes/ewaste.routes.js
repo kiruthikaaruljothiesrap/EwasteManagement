@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const ewasteController_1 = require("../controllers/ewasteController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.post('/', auth_1.verifyAuth, (0, auth_1.requireRole)(['USER', 'ADMIN']), ewasteController_1.createEwasteItem);
+router.get('/my', auth_1.verifyAuth, ewasteController_1.getMyEwasteItems);
+router.get('/', auth_1.verifyAuth, ewasteController_1.getAllEwasteItems);
+router.get('/:id', auth_1.verifyAuth, ewasteController_1.getEwasteById);
+router.patch('/:id/status', auth_1.verifyAuth, (0, auth_1.requireRole)(['VENDOR', 'ADMIN']), ewasteController_1.updateEwasteStatus);
+exports.default = router;

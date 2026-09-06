@@ -14,7 +14,7 @@ export type EwasteStatus =
   | 'DISPOSED'
   | 'COMPLETED';
 
-export interface IEwasteItem extends Document {
+export interface IEwasteItem {
   ewasteIdStr: string; // Unique Passport ID e.g. EWP-2026-001245
   userId: mongoose.Types.ObjectId;
   userName?: string;
